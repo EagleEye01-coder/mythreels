@@ -41,7 +41,7 @@ def main():
         if not idea:
             print("::error::story needs either `slides` or an `idea`")
             return 1
-        slides, dcap = drafter.draft(idea, cfg, dry=a.dry)
+        slides, dcap = drafter.draft(idea, cfg, dry=a.dry, extra=story.get("rules") or "")
         caption = caption or dcap
         drafted = True
 

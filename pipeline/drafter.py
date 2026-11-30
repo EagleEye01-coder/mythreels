@@ -18,13 +18,17 @@ Build it out: you MAY add small, believable scenes, sensory details, the child's
 inner thoughts, and a quiet conversation between the parents, as long as they fit the seed.
 Keep everything low-stakes and ordinary. Do NOT add medical, legal or financial claims, brand or
 school names, real public figures, statistics, or anything that blames or exposes a real person.
-Keep the names and facts the author gave exactly as given.
+Keep the names and facts the author gave exactly as given. Never change what happened, the order
+of events, or where things stand now: invention is for texture only (feelings, small details of a
+scene), never for the outcome or timeline. If the seed says something has improved, do not say it
+is still a problem, and the other way round.
+{extra}
 
 Structure:
 1. Open in a concrete moment (a scene, not a summary).
 2. Show what we noticed about the child, with small vivid details.
 3. Let the worry grow; admit something a little uncomfortable.
-4. A turning point (a realisation or a talk with the spouse).
+4. A turning point (a realisation, as the seed describes it).
 5. The lesson, stated simply and warmly.
 6. Last body slide: a question that invites the reader to comment.
 
@@ -78,7 +82,7 @@ def _discover(key):
         return []
 
 
-def draft(idea, cfg, dry=False):
+def draft(idea, cfg, dry=False, extra=""):
     n = max(4, cfg["slides"]["target_count"] - 2)
     if dry or not os.environ.get("GEMINI_API_KEY"):
         if not dry:
@@ -98,7 +102,8 @@ def draft(idea, cfg, dry=False):
     models += [m for m in cfg["gemini"]["models"] if m not in models]
     for model in models:
         try:
-            raw = _call(model, key, PROMPT.format(idea=idea.strip(), n=n, author=cfg.get("author", "a parent")))
+            raw = _call(model, key, PROMPT.format(idea=idea.strip(), n=n, author=cfg.get("author", "a parent"),
+                                           extra=("Extra rules for this story: " + extra.strip()) if extra.strip() else ""))
             raw = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.M).strip()
             data = json.loads(raw)
             slides = [s.strip() for s in data["slides"] if s.strip()]
