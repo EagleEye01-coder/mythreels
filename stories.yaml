@@ -11,7 +11,7 @@
 # invented events read as generic and are not honest to your audience.
 stories:
   - id: sample-comparison
-    status: todo
+    status: done
     title: "Moving Homes Is Bigger for Him Than for Us"
     hook: "We moved to a new home recently. He is still adjusting."
     illustration: "a small boy standing at the doorway of a new home, looking back at a park with a swing, soft evening light"
@@ -20,3 +20,14 @@ stories:
     slides: []
     caption: ""
     hashtags: "#parenting #fatherhood #parentingreflections #indianparents"
+
+  - id: potty-book-corner
+    status: todo
+    title: "He Wouldn't Poop Without His Book Corner"
+    hook: "Potty training taught us patience in a way nothing else has."
+    illustration: "a small boy standing in a cozy corner of a room holding a picture book, shelf of colourful books, warm morning light"
+    idea: >
+      Pragyan is 3. Until August he refused to poop without a diaper. We tried everything. He had a corner where he keeps his books, and he would stand there reading while he went. After we moved to the new house we started encouraging him to use the bathroom, and he slowly started understanding. He still stands holding the handle and tries to sit or crouch, but now in the bathroom, on the Indian pot. These are small wins for us. We are still figuring out how to get him fully potty trained.
+    slides: []
+    caption: ""
+    hashtags: "#parenting #fatherhood #pottytraining #toddlerlife #indianparents #parentingreflections"
