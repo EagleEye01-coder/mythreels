@@ -193,7 +193,7 @@ def render_slide(blocks, art, cfg):
     # feathered illustration band at the bottom
     ah = art.size[1]
     mask = Image.linear_gradient("L").resize((s["width"], ah))  # 0 top -> 255 bottom
-    mask = mask.point(lambda v: min(255, int(v * 3.2)))
+    mask = mask.point(lambda v: min(255, int(v * 8)))
     img.paste(art, (0, s["height"] - ah), mask)
     d = ImageDraw.Draw(img)
     font, lh, laid, size = _fit(d, blocks, cfg)
