@@ -32,11 +32,12 @@ Structure:
 5. The lesson, stated simply and warmly.
 6. Last body slide: a question that invites the reader to comment.
 
-Style: first person, simple spoken English, warm and vulnerable. 40-70 words per slide, 3-5
+Style: first person, simple spoken English, warm and vulnerable. 35-50 words per slide, 2-4
 sentences, varied sentence length. Each slide ends on a thought that makes the reader swipe.
 Use \\n\\n for a paragraph break inside a slide. No hashtags, no emojis, no sales language.
+Do not invent comparisons with other parents or what other people said or did.
 
-Also give "caption": a one-line honest hook, then 2 short lines, no hashtags.
+Also give "caption": first line a concrete, curiosity-making hook, then 1-2 short lines, then the same comment question as the last slide, no hashtags.
 Return STRICT JSON: {{"slides": ["..."], "caption": "..."}}"""
 
 
