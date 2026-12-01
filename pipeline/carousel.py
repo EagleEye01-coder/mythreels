@@ -12,7 +12,12 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
 def _font_path():
-    for query in ("Noto Sans:bold", "Open Sans:bold", "DejaVu Sans:bold"):
+    try:
+        import yaml
+        pref = yaml.safe_load(open(os.path.join(os.path.dirname(__file__), "..", "config.yaml")))["slide"].get("font_query")
+    except Exception:
+        pref = None
+    for query in ([pref] if pref else []) + ["Noto Serif:bold", "Noto Sans:bold", "DejaVu Sans:bold"]:
         try:
             p = subprocess.run(["fc-match", "-f", "%{file}", query],
                                capture_output=True, text=True, timeout=10).stdout.strip()
@@ -42,35 +47,87 @@ def paper(w, h, base):
 
 
 def _fallback_art(w, h, seed):
-    """Soft watercolor wash band used when image generation is unavailable."""
+    """Bold flat night-scene band (used when image generation is unavailable)."""
     rng = np.random.default_rng(seed)
-    art = Image.new("RGB", (w, h), (250, 244, 228))
-    d = ImageDraw.Draw(art, "RGBA")
-    for _ in range(14):
-        cx, cy = rng.integers(0, w), rng.integers(h // 3, h)
-        r = rng.integers(80, 260)
-        col = [(210, 130, 120), (140, 160, 120), (120, 140, 170), (200, 170, 110)][rng.integers(0, 4)]
-        d.ellipse([cx - r, cy - r // 2, cx + r, cy + r // 2], fill=(*col, 38))
-    return art.filter(ImageFilter.GaussianBlur(14))
+    top, bot = np.array([34, 30, 84], np.float32), np.array([244, 150, 90], np.float32)
+    t = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+    img = Image.fromarray(np.clip(top * (1 - t) + bot * t, 0, 255).astype(np.uint8).repeat(w, axis=1))
+    d = ImageDraw.Draw(img, "RGBA")
+    for _ in range(40):
+        x, y, r = rng.integers(0, w), rng.integers(0, h // 2), rng.integers(2, 5)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 244, 200, 220))
+    mx, my, mr = int(w * 0.74), int(h * 0.34), 90
+    for k, a in ((mr + 70, 28), (mr + 35, 55)):
+        d.ellipse([mx - k, my - k, mx + k, my + k], fill=(255, 226, 150, a))
+    d.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(255, 238, 180, 255))
+    for base, col in ((0.62, (120, 70, 110, 255)), (0.78, (70, 40, 90, 255)), (0.92, (30, 24, 60, 255))):
+        pts, ph = [(0, h)], rng.random() * 6
+        for x in range(0, w + 40, 40):
+            pts.append((x, h * base + np.sin(x / 170 + ph) * 28 + np.sin(x / 61 + ph) * 9))
+        pts.append((w, h))
+        d.polygon(pts, fill=col)
+    return img
+
+
+def _gemini_image(prompt, w, h):
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return None
+    base = "https://generativelanguage.googleapis.com/v1beta"
+    hdr = {"x-goog-api-key": key}
+    try:
+        ms = requests.get(f"{base}/models?pageSize=200", headers=hdr, timeout=30).json().get("models", [])
+    except Exception as e:
+        print(f"::warning::image model list failed ({e})")
+        return None
+    names = [m["name"].split("/")[-1] for m in ms
+             if "image" in m["name"] and "imagen" not in m["name"]
+             and "generateContent" in m.get("supportedGenerationMethods", [])]
+    names.sort(key=lambda n: ("preview" in n, n))
+    for name in names[:3]:
+        try:
+            r = requests.post(f"{base}/models/{name}:generateContent", headers=hdr, timeout=90, json={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}})
+            if r.status_code != 200:
+                print(f"::warning::image model {name}: HTTP {r.status_code} {r.text[:160]}")
+                continue
+            for part in r.json()["candidates"][0]["content"]["parts"]:
+                inline = part.get("inlineData") or part.get("inline_data")
+                if inline:
+                    import base64
+                    im = Image.open(io.BytesIO(base64.b64decode(inline["data"]))).convert("RGB")
+                    # centre-crop to the band's aspect ratio, then resize
+                    ch = int(im.width * h / w)
+                    top = max(0, (im.height - ch) // 2)
+                    print(f"illustration from {name}")
+                    return im.crop((0, top, im.width, min(im.height, top + ch))).resize((w, h))
+            print(f"::warning::image model {name}: no image in reply")
+        except Exception as e:
+            print(f"::warning::image model {name}: {e}")
+    return None
 
 
 def illustration(prompt, cfg, workdir, dry=False):
     w, h = cfg["slide"]["width"], cfg["illustration"]["height"]
-    key = hashlib.md5(f"v2{prompt}{w}{h}".encode()).hexdigest()[:10]
+    key = hashlib.md5(f"v3{prompt}{w}{h}{cfg['illustration']['style']}".encode()).hexdigest()[:10]
     cache = os.path.join(workdir, f"art_{key}.png")
     if os.path.exists(cache):
         return Image.open(cache).convert("RGB")
     seed = int(key, 16) % 10_000
     if not dry:
-        full = f"{prompt}, {cfg['illustration']['style']}"
+        full = f"{prompt}. Style: {cfg['illustration']['style']}. Wide panoramic composition, subject centred."
+        art = _gemini_image(full, w, h)
+        if art is not None:
+            art.save(cache)
+            return art
         url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(full)
                + f"?width={w}&height={h + CROP}&nologo=true&seed={seed}")
-        for i in range(cfg["illustration"]["retries"]):
+        for i in range(2):
             try:
-                r = requests.get(url, timeout=120)
+                r = requests.get(url, timeout=90)
                 if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
                     art = Image.open(io.BytesIO(r.content)).convert("RGB")
-                    # drop the bottom strip: the free tier stamps a watermark there
                     art = art.crop((0, 0, art.width, art.height - int(art.height * CROP / (h + CROP))))
                     art = art.resize((w, h))
                     art.save(cache)
@@ -78,8 +135,8 @@ def illustration(prompt, cfg, workdir, dry=False):
                 print(f"::warning::illustration HTTP {r.status_code} (try {i + 1})")
             except Exception as e:
                 print(f"::warning::illustration error {e} (try {i + 1})")
-            time.sleep(6 * (i + 1))
-        print("::warning::using fallback wash instead of an illustration")
+            time.sleep(5)
+        print("::warning::using fallback scene instead of an illustration")
     art = _fallback_art(w, h, seed)
     art.save(cache)
     return art
