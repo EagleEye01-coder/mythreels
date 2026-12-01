@@ -22,7 +22,7 @@ stories:
     hashtags: "#parenting #fatherhood #parentingreflections #indianparents"
 
   - id: potty-book-corner
-    status: todo
+    status: done
     title: "My 3-Year-Old Would Only Poop Standing in His Book Corner"
     hook: ""
     illustration: "a small boy standing in a cozy corner of a room holding a picture book, shelf of colourful books, warm morning light"
@@ -34,3 +34,27 @@ stories:
     slides: []
     caption: ""
     hashtags: "#parenting #fatherhood #pottytraining #toddlerlife #indianparents #parentingreflections"
+
+  - id: lap-lullabies
+    status: todo
+    title: "I Rocked Him to Sleep Every Night. Now He Won't Sleep at All."
+    hook: ""
+    illustration: "a father softly rocking a sleepy baby on his lap in a dim bedroom, warm lamp glow, an open small book beside him, night"
+    rules: >
+      The wife and mother-in-law may appear, but only as the seed describes: they warned him, kindly and
+      repeatedly, that rocking would become a habit. Do not make them villains. The narrator stayed quiet
+      and felt a little irritated. Do not claim the rocking definitely caused the sleep problem; it stays an
+      open question in his mind. Do not invent that the child sleeps well for anyone else. Mention the
+      shlokas, Saraswati Vandana and Geeta verses specifically.
+    idea: >
+      When Pragyan was a baby, I used to rock him on my lap at night and sing shlokas, the Saraswati
+      Vandana and verses from the Geeta, to help him sleep. My wife and my mother-in-law often told me
+      to avoid it, because he would get used to it and then nobody but me could put him to sleep when I
+      was at office or away. It irritated me a little, but I kept quiet. Now he is past the age where we
+      can rock him on our laps. No matter how tired or sleepy he is, he resists going to bed, and if we
+      force him he makes one excuse after another to come out. My wife and I get annoyed and are lost
+      about how to manage it. Deep down I think of those old times and wonder whether I made it difficult
+      for him to sleep myself.
+    slides: []
+    caption: ""
+    hashtags: "#parenting #fatherhood #toddlersleep #bedtimestruggles #indianparents #parentingreflections"
