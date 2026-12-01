@@ -117,7 +117,7 @@ def illustration(prompt, cfg, workdir, dry=False):
     seed = int(key, 16) % 10_000
     if not dry:
         full = f"{prompt}. Style: {cfg['illustration']['style']}. Wide panoramic composition, subject centred."
-        art = _gemini_image(full, w, h)
+        art = _gemini_image(full, w, h) if cfg["illustration"].get("gemini_image") else None
         if art is not None:
             art.save(cache)
             return art

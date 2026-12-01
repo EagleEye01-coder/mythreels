@@ -15,8 +15,9 @@ illustration:
   height: 560           # bottom band
   style: "bold flat vector storybook illustration, rich vibrant warm colours, strong contrast, clean shapes, charming and emotional, no text, no letters, no watermark"
   retries: 4
+  gemini_image: false   # free tier returns 429 for image models
 gemini:
-  models: [gemini-flash-latest, gemini-2.5-flash-lite]
+  models: [gemini-3.5-flash-lite, gemini-2.5-flash-lite]
 slides:
   target_count: 12      # cover + body + closing
   cover_cta: "Swipe to read —>"

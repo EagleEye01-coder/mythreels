@@ -50,7 +50,7 @@ def _call(model, key, prompt):
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9},
         },
-        timeout=60,
+        timeout=35,
     )
     if not r.ok:
         raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
@@ -99,8 +99,8 @@ def draft(idea, cfg, dry=False, extra=""):
         return body, "This wasn't easy for me to admit.\n\nSave this if it feels familiar."
     key = os.environ["GEMINI_API_KEY"]
     last = None
-    models = _discover(key)[:5]
-    models += [m for m in cfg["gemini"]["models"] if m not in models]
+    models = list(cfg["gemini"]["models"])  # pinned, known-good first
+    models += [m for m in _discover(key)[:5] if m not in models]
     for model in models:
         try:
             raw = _call(model, key, PROMPT.format(idea=idea.strip(), n=n, author=cfg.get("author", "a parent"),
