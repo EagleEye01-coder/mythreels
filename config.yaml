@@ -4,8 +4,8 @@ slide:
   margin_x: 56
   text_top: 110         # first line of text starts here
   text_bottom: 820      # text block must end above this (illustration zone below)
-  font_max: 64
-  font_min: 40
+  font_max: 54
+  font_min: 36
   line_spacing: 1.32
   paper: [250, 244, 228]
   ink: [18, 18, 18]
@@ -19,7 +19,7 @@ illustration:
 gemini:
   models: [gemini-3.5-flash-lite, gemini-2.5-flash-lite]
 slides:
-  target_count: 12      # cover + body + closing
+  target_count: 14      # cover + body + closing
   cover_cta: "Swipe to read —>"
   closing: "Save this for the day you need it. {heart}\n\nSend it to a parent who will relate.\nFollow for more such reflections."
 # who is telling the story (used by the AI drafter)

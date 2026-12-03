@@ -17,6 +17,9 @@ def _font_path():
         pref = yaml.safe_load(open(os.path.join(os.path.dirname(__file__), "..", "config.yaml")))["slide"].get("font_query")
     except Exception:
         pref = None
+    ff = os.path.join(os.path.dirname(__file__), "..", "fonts", "Poppins-Bold.ttf")
+    if os.path.exists(ff) and os.path.getsize(ff) > 50_000:
+        return ff
     for query in ([pref] if pref else []) + ["Noto Serif:bold", "Noto Sans:bold", "DejaVu Sans:bold"]:
         try:
             p = subprocess.run(["fc-match", "-f", "%{file}", query],

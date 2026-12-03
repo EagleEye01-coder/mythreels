@@ -34,8 +34,8 @@ Structure:
    (e.g. 'Did something you did with love come back to challenge you later?'). It must be answerable
    in one line from the reader's own life, not a debate or an essay prompt.
 
-Style: first person, simple spoken English, warm and vulnerable. 35-50 words per slide, 2-4
-sentences, varied sentence length. Each slide ends on a thought that makes the reader swipe.
+Style: first person, simple spoken English, warm and vulnerable. 25-40 words per slide, 2-3
+short sentences, varied sentence length. Each slide ends on a thought that makes the reader swipe.
 Use \\n\\n for a paragraph break inside a slide. No hashtags, no emojis, no sales language.
 Do not invent comparisons with other parents or what other people said or did.
 
