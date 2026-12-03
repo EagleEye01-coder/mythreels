@@ -30,7 +30,9 @@ Structure:
 3. Let the worry grow; admit something a little uncomfortable.
 4. A turning point (a realisation, as the seed describes it).
 5. The lesson, stated simply and warmly.
-6. Last body slide: a question that invites the reader to comment.
+6. Last body slide: end with ONE short, personal, easy-to-answer question that mirrors the story
+   (e.g. 'Did something you did with love come back to challenge you later?'). It must be answerable
+   in one line from the reader's own life, not a debate or an essay prompt.
 
 Style: first person, simple spoken English, warm and vulnerable. 35-50 words per slide, 2-4
 sentences, varied sentence length. Each slide ends on a thought that makes the reader swipe.
