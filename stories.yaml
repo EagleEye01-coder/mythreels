@@ -36,7 +36,7 @@ stories:
     hashtags: "#parenting #fatherhood #pottytraining #toddlerlife #indianparents #parentingreflections"
 
   - id: lap-lullabies
-    status: todo
+    status: done
     title: "I Rocked Him to Sleep Every Night. Now He Won't Sleep at All."
     hook: ""
     illustration: "a father softly rocking a sleepy baby on his lap in a dim bedroom, warm lamp glow, an open small book beside him, night"
@@ -58,3 +58,34 @@ stories:
     slides: []
     caption: ""
     hashtags: "#parenting #fatherhood #toddlersleep #bedtimestruggles #indianparents #parentingreflections"
+
+  - id: penguin-promise
+    status: todo
+    title: "My 3-Year-Old Asked for a Penguin. I Forgot My Promise by Evening."
+    hook: ""
+    illustration: "a happy small boy hugging a big soft toy penguin tightly, warm cozy evening room light, joyful"
+    rules: >
+      The wife and mother-in-law appear only at the end, when he shows them his penguin. Keep the order:
+      breakfast with a cartoon on TV, he asks what the penguin is and says he wants one, the narrator
+      promises to bring a soft toy in the evening, leaves for office and forgets, comes home and the first
+      thing his son says is "did you bring me a penguin?", guilt, he explains he forgot and will bring one
+      the next day, the child is sad and keeps asking why he forgot (the narrator had no answer), out of
+      guilt he orders a penguin soft toy on Blinkit (name the app once, no promotion), it arrives, the child
+      is overjoyed, hugs it, shows it to his mother and grandmother as "his penguin", and sleeps hugging it.
+      Do not invent a delivery time. Do not make the child angry or tearful beyond sad. The lesson is about
+      how seriously a small child takes a promise; keep it humble, not preachy.
+    idea: >
+      Yesterday before leaving for office I made sure Pragyan had his breakfast while I was still home.
+      Sometimes I talk to him, sometimes I put something on the TV. While eating and watching his
+      favourite elephant story, a penguin cartoon came on and he asked me what it was. I told him it is a
+      penguin. He was mesmerised and said he wanted one. I thought I would bring him a penguin soft toy
+      on the way back from office and promised him I would bring one in the evening. I left for office
+      and forgot the whole thing. When I returned and opened the door, his voice came first: did you bring
+      me a penguin? I was taken aback and felt guilty that I had forgotten. I explained that I forgot and
+      would bring one the next day. He became sad about the broken promise and kept asking why I forgot
+      today. I had no answer. Out of guilt I ordered a penguin soft toy from Blinkit. When it was
+      delivered he was so happy, kept hugging it and showing it to his mother and grandmother, saying
+      this is his penguin. He hugged the penguin to sleep.
+    slides: []
+    caption: ""
+    hashtags: "#parenting #fatherhood #toddlerlife #parentingreflections #indianparents #promises"
