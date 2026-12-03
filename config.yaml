@@ -3,7 +3,7 @@ slide:
   height: 1350          # 4:5 portrait, as used by story carousels
   margin_x: 56
   text_top: 110         # first line of text starts here
-  text_bottom: 820      # text block must end above this (illustration zone below)
+  text_bottom: 620      # text block must end above this (illustration zone below)
   font_max: 54
   font_min: 36
   line_spacing: 1.32
@@ -12,8 +12,8 @@ slide:
   font_query: "Noto Serif:bold"
   accent: [158, 26, 26]   # dark red for cover title + "Swipe to read"
 illustration:
-  height: 560           # bottom band
-  style: "bold flat vector storybook illustration, bright vibrant warm colours, golden glowing light, well lit, strong contrast, clean shapes, charming and emotional, no text, no letters, no watermark"
+  height: 720           # bottom band
+  style: "bold flat vector storybook illustration, bright vibrant warm colours, golden glowing light, well lit, strong contrast, clean shapes, charming and emotional, sharp focus, crisp detailed, not blurry, no text, no letters, no watermark"
   retries: 4
   gemini_image: false   # free tier returns 429 for image models
 gemini:
@@ -21,6 +21,6 @@ gemini:
 slides:
   target_count: 14      # cover + body + closing
   cover_cta: "Swipe to read —>"
-  closing: "Save this for the day you need it. {heart}\n\nSend it to a parent who will relate.\nFollow for more such reflections."
+  closing: "Save this for later. {heart}\n\nSend it to a parent who will relate.\nFollow for more such reflections."
 # who is telling the story (used by the AI drafter)
 author: "a father (the author is a man; his spouse is his wife)"

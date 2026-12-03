@@ -219,7 +219,8 @@ def render_all(story, slides, cfg, outdir, workdir, dry=False):
     os.makedirs(workdir, exist_ok=True)
     s = cfg["slides"]
     ink, accent = cfg["slide"]["ink"], cfg["slide"]["accent"]
-    art = illustration(story["illustration"], cfg, workdir, dry)
+    prompts = story.get("illustrations") or [story["illustration"]]
+    arts = [illustration(pr, cfg, workdir, dry) for pr in prompts]
     pages = []
     # cover
     cover = [(story["title"], accent)]
@@ -231,8 +232,16 @@ def render_all(story, slides, cfg, outdir, workdir, dry=False):
         pages.append([(text, ink)])
     pages.append([(s["closing"], ink)])
     sizes = []
+    n_pages = len(pages)
     for i, blocks in enumerate(pages, 1):
-        img, size = render_slide(blocks, art, cfg)
+        # cover -> first scene, closing -> last scene, body slides split evenly across scenes
+        if i == 1:
+            k = 0
+        elif i == n_pages:
+            k = len(arts) - 1
+        else:
+            k = min(len(arts) - 1, (i - 2) * len(arts) // max(1, n_pages - 2))
+        img, size = render_slide(blocks, arts[k], cfg)
         img.save(os.path.join(outdir, f"slide_{i:02d}.png"), optimize=True)
         sizes.append(size)
     return len(pages), sizes

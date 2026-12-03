@@ -64,6 +64,10 @@ stories:
     title: "My 3-Year-Old Asked for a Penguin. I Forgot My Promise by Evening."
     hook: ""
     illustration: "a small boy at a breakfast table pointing excitedly at a television showing a cartoon penguin, wide-eyed wonder, warm morning light, one child only"
+    illustrations:
+      - "a small boy at a breakfast table pointing excitedly at a television showing a cartoon penguin, wide-eyed wonder, warm morning light, one child only"
+      - "a young father stepping through a front door in the evening, a small boy running toward him with hopeful eyes, warm hallway light"
+      - "a joyful small boy hugging a big soft toy penguin tightly, cozy bedroom, warm lamp glow, one child only"
     rules: >
       The narrator's wife and mother-in-law appear only at the end, when he shows them his penguin; call them 'my wife' and 'my mother-in-law', never 'grandmother'. Do not say the toy arrived fast or slow. Keep the order:
       breakfast with a cartoon on TV, he asks what the penguin is and says he wants one, the narrator
